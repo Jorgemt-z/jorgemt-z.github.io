@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Jorge Andrés Martínez · Desarrollador de software</title>
+  <meta name="description" content="Desarrollador de software en Colombia enfocado en automatización e integraciones con PHP, Laravel y JavaScript. Más de 6 años en el área comercial: entiendo el proceso antes de escribir el código.">
+  <link rel="canonical" href="https://jorgemt-z.github.io/">
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Jorge Andrés Martínez · Desarrollador de software">
+  <meta property="og:description" content="Automatización e integraciones con PHP, Laravel y JavaScript.">
+  <meta property="og:url" content="https://jorgemt-z.github.io/">
+  <meta property="og:image" content="https://jorgemt-z.github.io/assets/img/og.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#14131a">
+
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,500..800&family=Inter:wght@400..600&family=JetBrains+Mono:wght@400;500&display=swap">
+  <link rel="stylesheet" href="assets/css/styles.css">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Jorge Andrés Martínez",
+    "jobTitle": "Desarrollador de software",
+    "url": "https://jorgemt-z.github.io/",
+    "email": "mailto:andres.22.09@hotmail.com",
+    "sameAs": [
+      "https://github.com/Jorgemt-z",
+      "https://www.linkedin.com/in/jorge-andr%C3%A9s-mart%C3%ADnez-a16483294/"
+    ],
+    "knowsAbout": ["PHP", "Laravel", "JavaScript", "React", "MySQL", "n8n", "Automatización", "Integraciones"]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip" href="#contenido">Saltar al contenido</a>
+
+  <header class="nav" id="inicio">
+    <div class="wrap nav__inner">
+      <a class="brand" href="#inicio" aria-label="Inicio">
+        <span class="brand__mark" aria-hidden="true">jm</span>
+        <span class="brand__name">Jorge Martínez</span>
+      </a>
+      <nav aria-label="Principal">
+        <button class="nav__toggle" aria-expanded="false" aria-controls="menu" aria-label="Abrir menú">
+          <span></span><span></span>
+        </button>
+        <ul class="nav__links" id="menu">
+          <li><a href="#proyectos">Proyectos</a></li>
+          <li><a href="#como-trabajo">Cómo trabajo</a></li>
+          <li><a href="#stack">Stack</a></li>
+          <li><a href="#trayectoria">Trayectoria</a></li>
+          <li><a class="nav__cta" href="#contacto">Contacto</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenido">
+
+    <!-- ── Hero ─────────────────────────────────────────────── -->
+    <section class="hero">
+      <div class="wrap hero__grid">
+        <div class="hero__copy">
+          <p class="kicker"><span class="dot"></span>Desarrollador de software · Colombia</p>
+          <h1>Convierto procesos manuales en <em>flujos que trabajan solos.</em></h1>
+          <p class="hero__lead">
+            Construyo integraciones y automatizaciones con PHP, Laravel y JavaScript.
+            Antes de programar pasé más de 6 años liderando equipos comerciales,
+            así que conozco por dentro los procesos que automatizo.
+          </p>
+          <div class="hero__actions">
+            <a class="btn btn--solid" href="#proyectos">Ver proyectos</a>
+            <a class="btn btn--ghost" href="mailto:andres.22.09@hotmail.com">Escríbeme</a>
+          </div>
+        </div>
+
+        <!-- Diagrama de un flujo de integración: lead → webhook → n8n → destinos -->
+        <figure class="flow" aria-label="Ejemplo de flujo: un formulario web envía el lead a un webhook, n8n lo procesa y lo reparte a WhatsApp, al CRM y a un reporte">
+          <svg viewBox="0 0 440 400" role="img" aria-hidden="true">
+            <defs>
+              <linearGradient id="g" x1="0" x2="1"><stop offset="0" stop-color="var(--accent)"/><stop offset="1" stop-color="var(--accent-2)"/></linearGradient>
+            </defs>
+            <path class="flow__line" d="M110 70 C 180 70, 160 200, 220 200"/>
+            <path class="flow__line" d="M220 200 C 280 200, 270 80, 330 80"/>
+            <path class="flow__line" d="M220 200 C 280 200, 280 200, 330 200"/>
+            <path class="flow__line" d="M220 200 C 280 200, 270 320, 330 320"/>
+            <path class="flow__pulse" d="M110 70 C 180 70, 160 200, 220 200 C 280 200, 270 80, 330 80"/>
+            <path class="flow__pulse flow__pulse--2" d="M110 70 C 180 70, 160 200, 220 200 C 280 200, 280 200, 330 200"/>
+            <path class="flow__pulse flow__pulse--3" d="M110 70 C 180 70, 160 200, 220 200 C 280 200, 270 320, 330 320"/>
+          </svg>
+          <div class="node node--in" style="--x:3%;--y:10%"><span class="node__tag">entrada</span>Formulario web</div>
+          <div class="node node--hub" style="--x:34%;--y:43%"><span class="node__tag">webhook</span>n8n</div>
+          <div class="node" style="--x:70%;--y:13%"><span class="node__tag">aviso</span>WhatsApp</div>
+          <div class="node" style="--x:70%;--y:43%"><span class="node__tag">registro</span>CRM</div>
+          <div class="node" style="--x:70%;--y:73%"><span class="node__tag">reporte</span>Google Sheets</div>
+          <figcaption>Un lead entra una vez y llega a todos lados.</figcaption>
+        </figure>
+      </div>
+
+      <div class="wrap facts">
+        <div><strong>6+ años</strong><span>liderando equipos comerciales y reportes de operación</span></div>
+        <div><strong>1 sitio</strong><span>corporativo en producción, hecho desde cero</span></div>
+        <div><strong>1 callcenter</strong><span>de WhatsApp implementado para un cliente</span></div>
+        <div><strong>7.º semestre</strong><span>de Ingeniería de Software</span></div>
+      </div>
+    </section>
+
+    <!-- ── Proyectos ────────────────────────────────────────── -->
+    <section class="section" id="proyectos">
+      <div class="wrap">
+        <header class="section__head">
+          <p class="label">01 · Proyectos</p>
+          <h2>Trabajo real, con código que puedes revisar.</h2>
+        </header>
+
+        <article class="project project--feature">
+          <a class="project__media" href="https://click2action.com.co" target="_blank" rel="noopener">
+            <img src="assets/img/click2action.jpg" alt="Página de inicio de click2action.com.co" width="1440" height="900" loading="lazy">
+            <span class="badge badge--live">En producción</span>
+          </a>
+          <div class="project__body">
+            <p class="project__meta">Freelance · Noviembre 2026</p>
+            <h3>Sitio web de Click 2 Action</h3>
+            <p>
+              Sitio corporativo y panel de administración para una agencia de marketing digital de Medellín.
+              Reemplazó una web en WordPress: blog con editor y vista previa de Google, gestión de clientes y equipo,
+              formulario que guarda, envía y reparte cada lead, y SEO técnico completo.
+            </p>
+            <ul class="bullets">
+              <li>Formulario conectado a un <strong>webhook firmado con HMAC</strong> para n8n o un CRM.</li>
+              <li>Datos estructurados JSON-LD, sitemap dinámico y redirecciones 301 desde la web anterior.</li>
+              <li>Panel con CSRF, bloqueo por intentos fallidos y subidas validadas por tipo real.</li>
+            </ul>
+            <ul class="tags"><li>PHP 8</li><li>MySQL</li><li>JavaScript</li><li>SEO</li><li>Webhooks</li></ul>
+            <div class="project__links">
+              <a class="link" href="https://click2action.com.co" target="_blank" rel="noopener">Ver sitio <span aria-hidden="true">↗</span></a>
+              <a class="link" href="https://github.com/Jorgemt-z/click2action-web" target="_blank" rel="noopener">Código <span aria-hidden="true">↗</span></a>
+            </div>
+          </div>
+        </article>
+
+        <div class="project-grid">
+          <article class="project">
+            <div class="project__media project__media--chat" aria-hidden="true">
+              <div class="chat">
+                <p class="chat__in">Hola, vi el anuncio. ¿Qué precio tiene?</p>
+                <p class="chat__bot">¡Hola! Soy el asistente virtual. Te paso con un asesor en un momento 👋</p>
+                <p class="chat__sys">Asignado a: Vendedor 2 · Seguimiento en 24 h</p>
+                <p class="chat__close">Cerrado · Motivo: venta cerrada</p>
+              </div>
+            </div>
+            <div class="project__body">
+              <p class="project__meta">Freelance · Octubre 2026</p>
+              <h3>Callcenter de WhatsApp para Arte Fino</h3>
+              <p>
+                El cliente atendía los leads de su pauta desde un solo celular. Implementé un sistema multiusuario
+                con Whaticket: un administrador y dos vendedores atendiendo desde lugares distintos, un bot de bienvenida
+                con IA y reglas para que ningún chat se pierda.
+              </p>
+              <ul class="bullets">
+                <li>Corregí 11 vacíos en las respuestas del bot de IA.</li>
+                <li>Cierre de chats con motivo obligatorio para medir qué pasa con cada lead.</li>
+                <li>Seguimientos programados a los leads que no responden.</li>
+              </ul>
+              <ul class="tags"><li>Whaticket</li><li>WhatsApp</li><li>Bot con IA</li><li>Procesos comerciales</li></ul>
+            </div>
+          </article>
+
+          <article class="project">
+            <a class="project__media" href="https://github.com/Jorgemt-z/Parqueo2.0" target="_blank" rel="noopener">
+              <img src="assets/img/parqeo.jpg" alt="Dashboard de Parqeo con vehículos activos, ingresos del día y alertas" width="1279" height="676" loading="lazy">
+              <span class="badge">Proyecto de grado</span>
+            </a>
+            <div class="project__body">
+              <p class="project__meta">Tecnología en Análisis y Desarrollo de Software</p>
+              <h3>Parqeo: control de parqueadero</h3>
+              <p>
+                Sistema para registrar entradas, salidas y pagos de carros y motos, con cobro por horas, días
+                o mensualidad, alertas de mensualidades vencidas y roles de usuario.
+              </p>
+              <ul class="bullets">
+                <li>Lógica de cobro aislada y cubierta con pruebas unitarias.</li>
+                <li>Integración continua: GitHub Actions crea MySQL y prueba el flujo completo.</li>
+                <li>Se levanta con un solo comando usando Docker.</li>
+              </ul>
+              <ul class="tags"><li>PHP</li><li>MySQL</li><li>GitHub Actions</li><li>Docker</li></ul>
+              <div class="project__links">
+                <a class="link" href="https://github.com/Jorgemt-z/Parqueo2.0" target="_blank" rel="noopener">Código <span aria-hidden="true">↗</span></a>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <aside class="building">
+          <p class="label">En construcción</p>
+          <ul>
+            <li><strong>Automatizaciones con n8n:</strong> flujos documentados de captación de leads (Meta Ads → hoja de cálculo → aviso por WhatsApp) y de cliente incógnito por WhatsApp.</li>
+            <li><strong>Mini CRM de leads:</strong> API en Laravel que recibe leads por webhook y un tablero en React para moverlos por etapas.</li>
+          </ul>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ── Cómo trabajo ─────────────────────────────────────── -->
+    <section class="section section--ink" id="como-trabajo">
+      <div class="wrap">
+        <header class="section__head">
+          <p class="label">02 · Cómo trabajo</p>
+          <h2>Primero el proceso, después el código.</h2>
+        </header>
+        <ol class="steps">
+          <li>
+            <span class="steps__n">1</span>
+            <h3>Entiendo el proceso</h3>
+            <p>Hablo con quien hace el trabajo a mano. Seis años en ventas me enseñaron a encontrar dónde se pierde el tiempo y dónde se pierden los clientes.</p>
+          </li>
+          <li>
+            <span class="steps__n">2</span>
+            <h3>Conecto las herramientas</h3>
+            <p>Formularios, WhatsApp, CRM, hojas de cálculo y APIs. Uso n8n cuando basta y escribo código cuando hace falta.</p>
+          </li>
+          <li>
+            <span class="steps__n">3</span>
+            <h3>Lo dejo medible</h3>
+            <p>Cada flujo deja datos: motivos de cierre, tiempos de respuesta y conversión. Si no se puede medir, no sabemos si funcionó.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ── Stack ────────────────────────────────────────────── -->
+    <section class="section" id="stack">
+      <div class="wrap stack">
+        <header class="section__head">
+          <p class="label">03 · Stack</p>
+          <h2>Con lo que trabajo.</h2>
+        </header>
+        <div class="stack__cols">
+          <div>
+            <h3>Uso en proyectos</h3>
+            <ul class="chips">
+              <li>PHP 8</li><li>MySQL / MariaDB</li><li>JavaScript</li><li>HTML y CSS</li>
+              <li>Git y GitHub</li><li>GitHub Actions</li><li>Whaticket</li><li>WhatsApp Business</li><li>Webhooks</li>
+            </ul>
+          </div>
+          <div>
+            <h3>Estoy profundizando</h3>
+            <ul class="chips chips--next">
+              <li>Laravel</li><li>React</li><li>n8n</li><li>APIs REST</li><li>Docker</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── Trayectoria ──────────────────────────────────────── -->
+    <section class="section section--soft" id="trayectoria">
+      <div class="wrap">
+        <header class="section__head">
+          <p class="label">04 · Trayectoria</p>
+          <h2>De liderar ventas a construir las herramientas.</h2>
+        </header>
+        <div class="timeline">
+          <div class="timeline__col">
+            <h3>Experiencia</h3>
+            <ol>
+              <li>
+                <p class="when">2026 · Actualidad</p>
+                <p class="what">Desarrollador freelance</p>
+                <p class="where">Sitios web, integraciones con WhatsApp y automatización de procesos comerciales.</p>
+              </li>
+              <li>
+                <p class="when">Hasta octubre de 2026</p>
+                <p class="what">Coordinador comercial · Oral Laser</p>
+                <p class="where">Lideré equipos de asesores y preparé reportes de desempeño por sede y por asesor con datos de citas y facturación.</p>
+              </li>
+              <li>
+                <p class="when">Más de 6 años</p>
+                <p class="what">Liderazgo de equipos comerciales</p>
+                <p class="where">Metas, seguimiento de leads, indicadores y mejora de procesos de venta.</p>
+              </li>
+            </ol>
+          </div>
+          <div class="timeline__col">
+            <h3>Formación</h3>
+            <ol>
+              <li>
+                <p class="when">En curso · 7.º semestre</p>
+                <p class="what">Ingeniería de Software</p>
+                <p class="where">Tecnológica del Oriente</p>
+              </li>
+              <li>
+                <p class="when">Graduado</p>
+                <p class="what">Tecnólogo en Análisis y Desarrollo de Software</p>
+                <p class="where">SENA</p>
+              </li>
+            </ol>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── Contacto ─────────────────────────────────────────── -->
+    <section class="section contact" id="contacto">
+      <div class="wrap">
+        <p class="label">05 · Contacto</p>
+        <h2>¿Tienes un proceso que se puede automatizar?</h2>
+        <p class="contact__lead">Busco mi primer rol como desarrollador y también tomo proyectos freelance. Respondo en menos de 24 horas.</p>
+        <a class="contact__mail" href="mailto:andres.22.09@hotmail.com">andres.22.09@hotmail.com</a>
+        <ul class="contact__links">
+          <li><a href="https://www.linkedin.com/in/jorge-andr%C3%A9s-mart%C3%ADnez-a16483294/" target="_blank" rel="noopener">LinkedIn ↗</a></li>
+          <li><a href="https://github.com/Jorgemt-z" target="_blank" rel="noopener">GitHub ↗</a></li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer__inner">
+      <p>© <span id="year">2026</span> Jorge Andrés Martínez</p>
+      <p>Hecho a mano con HTML, CSS y JavaScript. <a href="https://github.com/Jorgemt-z/jorgemt-z.github.io" target="_blank" rel="noopener">Ver código</a></p>
+    </div>
+  </footer>
+
+  <script src="assets/js/main.js" defer></script>
+</body>
+</html>
