@@ -44,188 +44,183 @@ if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: re
 
 document.getElementById('year').textContent = new Date().getFullYear();
 
-// ── Demostración del flujo ──────────────────────────────────
-// Recorre un caso real paso a paso: llega un lead, n8n lo procesa
-// y en segundos sale a WhatsApp, al CRM y al reporte. Luego se repite.
+// ── Demostración: asistente con IA por WhatsApp ─────────────
+// Muestra una conversación real de un consultorio fuera de horario y, al
+// lado, lo que hace el sistema por detrás. Recorre tres especialidades.
 (() => {
   const demo = document.querySelector('.demo');
   if (!demo) return;
 
-  const svgNS = 'http://www.w3.org/2000/svg';
-  const body = demo.querySelector('.demo__body');
-  const svg = demo.querySelector('[data-wires]');
-  const status = demo.querySelector('[data-status]');
-  const timer = demo.querySelector('[data-timer]');
-  const nodeIn = demo.querySelector('[data-node="in"]');
-  const hub = demo.querySelector('[data-node="hub"]');
-  const outs = [...demo.querySelectorAll('[data-node="out"]')];
-  const tasks = [...demo.querySelectorAll('[data-task]')];
-  const fields = [...demo.querySelectorAll('[data-type]')];
+  // Guiones. "user" = paciente, "bot" = asistente, "log" = acción del sistema.
+  const ESCENARIOS = [
+    {
+      nombre: 'Clínica Sonríe', iniciales: 'CS', cita: 'sábado a las 10:00 a. m.',
+      pasos: [
+        { tipo: 'user', hora: '9:47:02 p. m.', texto: 'Hola, ¿cuánto cuesta un blanqueamiento?' },
+        { tipo: 'log', hora: '9:47:02 p. m.', icono: '📥', texto: '<strong>Mensaje recibido</strong> fuera del horario de atención' },
+        { tipo: 'log', hora: '9:47:04 p. m.', icono: '🧠', texto: 'La IA entiende qué busca: <strong>blanqueamiento</strong>, interés alto' },
+        { tipo: 'bot', hora: '9:47:08 p. m.', texto: '¡Hola! Soy el asistente virtual de Clínica Sonríe 😊 El valor depende de una valoración y la primera es gratis. ¿Te la agendo?' },
+        { tipo: 'user', hora: '9:47:30 p. m.', texto: 'Sí, ¿tienen cita el sábado?' },
+        { tipo: 'log', hora: '9:47:31 p. m.', icono: '📅', texto: 'Revisa la agenda: <strong>sábado 10:00 y 11:30</strong> disponibles' },
+        { tipo: 'bot', hora: '9:47:34 p. m.', texto: 'Tengo el sábado a las 10:00 a. m. o a las 11:30 a. m. ¿Cuál prefieres?' },
+        { tipo: 'user', hora: '9:47:51 p. m.', texto: '10:00 porfa' },
+        { tipo: 'bot', hora: '9:47:55 p. m.', texto: '¡Listo! Te esperamos el sábado a las 10:00 a. m. Te recuerdo un día antes 👍' },
+        { tipo: 'log', hora: '9:47:55 p. m.', icono: '✅', texto: '<strong>Cita creada</strong> en la agenda', bien: true },
+        { tipo: 'log', hora: '9:47:56 p. m.', icono: '🔔', texto: 'Paciente guardado en el CRM y <strong>aviso a la asesora</strong> para mañana', bien: true },
+      ],
+    },
+    {
+      nombre: 'DermaVida', iniciales: 'DV', cita: 'jueves a las 5:30 p. m.',
+      pasos: [
+        { tipo: 'user', hora: '9:47:02 p. m.', texto: 'Buenas noches, me salieron unas manchas en la cara, ¿atienden eso?' },
+        { tipo: 'log', hora: '9:47:02 p. m.', icono: '📥', texto: '<strong>Mensaje recibido</strong> fuera del horario de atención' },
+        { tipo: 'log', hora: '9:47:04 p. m.', icono: '🧠', texto: 'La IA entiende qué busca: <strong>consulta por manchas</strong>, dermatología' },
+        { tipo: 'bot', hora: '9:47:08 p. m.', texto: '¡Hola! Soy el asistente virtual de DermaVida. Sí, nuestra dermatóloga trata manchas en la piel. ¿Te agendo una consulta?' },
+        { tipo: 'user', hora: '9:47:29 p. m.', texto: 'Sí, ¿qué tienen para el jueves?' },
+        { tipo: 'log', hora: '9:47:30 p. m.', icono: '📅', texto: 'Revisa la agenda: <strong>jueves 3:00 y 5:30 p. m.</strong> disponibles' },
+        { tipo: 'bot', hora: '9:47:33 p. m.', texto: 'El jueves tengo a las 3:00 p. m. o a las 5:30 p. m. ¿Cuál te sirve?' },
+        { tipo: 'user', hora: '9:47:48 p. m.', texto: 'La de 5:30' },
+        { tipo: 'bot', hora: '9:47:52 p. m.', texto: '¡Perfecto! Quedas el jueves a las 5:30 p. m. con la dermatóloga. Te recuerdo un día antes 👍' },
+        { tipo: 'log', hora: '9:47:52 p. m.', icono: '✅', texto: '<strong>Cita creada</strong> en la agenda', bien: true },
+        { tipo: 'log', hora: '9:47:53 p. m.', icono: '🔔', texto: 'Paciente guardado en el CRM y <strong>aviso a la asesora</strong> para mañana', bien: true },
+      ],
+    },
+    {
+      nombre: 'FisioActiva', iniciales: 'FA', cita: 'día siguiente a las 12:00 m.',
+      pasos: [
+        { tipo: 'user', hora: '9:47:02 p. m.', texto: 'Hola, tengo dolor de espalda hace una semana, ¿me pueden atender?' },
+        { tipo: 'log', hora: '9:47:02 p. m.', icono: '📥', texto: '<strong>Mensaje recibido</strong> fuera del horario de atención' },
+        { tipo: 'log', hora: '9:47:04 p. m.', icono: '🧠', texto: 'La IA entiende qué busca: <strong>dolor de espalda</strong>, fisioterapia' },
+        { tipo: 'bot', hora: '9:47:08 p. m.', texto: '¡Hola! Soy el asistente virtual de FisioActiva. Sí, tratamos el dolor de espalda. ¿Te agendo una primera sesión de valoración?' },
+        { tipo: 'user', hora: '9:47:27 p. m.', texto: 'Sí, mañana si se puede' },
+        { tipo: 'log', hora: '9:47:28 p. m.', icono: '📅', texto: 'Revisa la agenda: <strong>mañana 7:00 a. m. y 12:00 m.</strong> disponibles' },
+        { tipo: 'bot', hora: '9:47:31 p. m.', texto: 'Mañana tengo a las 7:00 a. m. o a las 12:00 m. ¿Cuál prefieres?' },
+        { tipo: 'user', hora: '9:47:45 p. m.', texto: 'A las 12' },
+        { tipo: 'bot', hora: '9:47:49 p. m.', texto: '¡Listo! Te esperamos mañana a las 12:00 m. Lleva ropa cómoda 💪' },
+        { tipo: 'log', hora: '9:47:49 p. m.', icono: '✅', texto: '<strong>Cita creada</strong> en la agenda', bien: true },
+        { tipo: 'log', hora: '9:47:50 p. m.', icono: '🔔', texto: 'Paciente guardado en el CRM y <strong>aviso a la asesora</strong> para mañana', bien: true },
+      ],
+    },
+  ];
+
+  const $ = (sel) => demo.querySelector(sel);
+  const chat = $('[data-chat]');
+  const log = $('[data-log]');
+  const status = $('[data-status]');
+  const presence = $('[data-presence]');
+  const nameEl = $('[data-name]');
+  const avatar = $('[data-avatar]');
+  const booked = $('[data-booked]');
+  const tabs = [...demo.querySelectorAll('[data-scn]')];
+  const replay = $('[data-replay]');
   const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const TOTAL_SEG = 2.8; // duración "real" que se muestra al final
 
-  // ── Cables entre pasos (se recalculan si cambia el tamaño) ──
-  let wires = [];
-  const wired = new Set(); // cables que ya se llenaron en la ejecución actual
+  let actual = 0;     // escenario en pantalla
+  let run = 0;        // identificador de la ejecución en curso (para cancelar)
+  let visible = false;
+  let manual = false; // si el visitante eligió una pestaña, no se cambia sola
 
-  function anchor(el, side) {
-    const b = body.getBoundingClientRect();
-    const r = el.getBoundingClientRect();
-    return { x: r.left - b.left + r.width / 2, y: (side === 'bottom' ? r.bottom : r.top) - b.top };
-  }
-
-  function drawWires() {
-    svg.innerHTML = '';
-    const pairs = [[nodeIn, hub], ...outs.map((o) => [hub, o])];
-    wires = pairs.map(([from, to], i) => {
-      const a = anchor(from, 'bottom');
-      const z = anchor(to, 'top');
-      const dy = (z.y - a.y) / 2;
-      const d = `M${a.x} ${a.y} C${a.x} ${a.y + dy} ${z.x} ${z.y - dy} ${z.x} ${z.y}`;
-      const base = document.createElementNS(svgNS, 'path');
-      base.setAttribute('d', d); base.setAttribute('class', 'wire');
-      const fill = document.createElementNS(svgNS, 'path');
-      fill.setAttribute('d', d); fill.setAttribute('class', 'wire-fill');
-      const dot = document.createElementNS(svgNS, 'circle');
-      dot.setAttribute('r', 4); dot.setAttribute('class', 'wire-dot');
-      svg.append(base, fill, dot);
-      const len = fill.getTotalLength();
-      fill.style.strokeDasharray = len;
-      fill.style.strokeDashoffset = wired.has(i) ? 0 : len;
-      return { fill, dot, len };
-    });
-  }
-
-  // Llena un cable y mueve un punto de luz por él
-  function flow(i, ms) {
-    const w = wires[i];
-    wired.add(i);
-    return new Promise((resolve) => {
-      const t0 = performance.now();
-      w.dot.style.opacity = 1;
-      function frame(now) {
-        if (!wires[i]) return resolve();
-        const cur = wires[i];
-        const p = Math.min(1, (now - t0) / ms);
-        const e = p < .5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2;
-        const pt = cur.fill.getPointAtLength(cur.len * e);
-        cur.dot.setAttribute('cx', pt.x); cur.dot.setAttribute('cy', pt.y);
-        cur.fill.style.strokeDashoffset = cur.len * (1 - e);
-        if (p < 1) requestAnimationFrame(frame);
-        else { cur.dot.style.opacity = 0; resolve(); }
-      }
-      requestAnimationFrame(frame);
-    });
-  }
-
-  // ── Utilidades de la secuencia ──
-  let run = 0;
-  const cancelled = (id) => id !== run;
   const wait = (ms) => new Promise((r) => setTimeout(r, ms));
-
-  async function type(dd, id) {
-    const text = dd.dataset.type;
-    dd.classList.add('is-typing');
-    for (let i = 1; i <= text.length; i++) {
-      if (cancelled(id)) return;
-      dd.textContent = text.slice(0, i);
-      await wait(32);
-    }
-    dd.classList.remove('is-typing');
-  }
-
-  let clock;
-  function startClock(ms) {
-    const t0 = performance.now();
-    clearInterval(clock);
-    clock = setInterval(() => {
-      const s = Math.min(TOTAL_SEG, ((performance.now() - t0) / ms) * TOTAL_SEG);
-      timer.textContent = s.toFixed(1).replace('.', ',') + ' s';
-    }, 80);
-  }
-  function stopClock() {
-    clearInterval(clock);
-    timer.textContent = TOTAL_SEG.toFixed(1).replace('.', ',') + ' s';
-  }
+  const cancelled = (id) => id !== run;
 
   function setStatus(state, text) { demo.dataset.state = state; status.textContent = text; }
 
-  function reset() {
-    clearInterval(clock);
-    wired.clear();
-    demo.querySelectorAll('.is-active, .is-done, .is-running, .is-typing')
-      .forEach((el) => el.classList.remove('is-active', 'is-done', 'is-running', 'is-typing'));
-    fields.forEach((dd) => { dd.textContent = ''; });
-    timer.textContent = '0,0 s';
-    setStatus('idle', 'esperando lead');
-    drawWires();
+  function scrollChat() { chat.scrollTop = chat.scrollHeight; }
+
+  function addMsg(paso) {
+    const el = document.createElement('div');
+    el.className = `msg msg--${paso.tipo}`;
+    el.innerHTML = (paso.tipo === 'bot' ? '<span class="msg__who">Asistente virtual 🤖</span>' : '')
+      + `${paso.texto}<time>${paso.hora.replace(/:\d\d (?=p)/, ' ')}</time>`;
+    chat.append(el);
+    scrollChat();
   }
 
-  function showFinal() {
-    fields.forEach((dd) => { dd.textContent = dd.dataset.type; });
-    [nodeIn, hub, ...outs, ...tasks].forEach((el) => el.classList.add('is-done'));
-    for (let i = 0; i <= outs.length; i++) wired.add(i);
-    drawWires();
-    stopClock();
-    setStatus('done', 'completado');
+  function addLog(paso) {
+    log.querySelectorAll('.is-new').forEach((li) => li.classList.remove('is-new'));
+    const li = document.createElement('li');
+    li.className = 'log__item is-new' + (paso.bien ? ' is-good' : '');
+    li.innerHTML = `<span class="log__icon">${paso.icono}</span><time>${paso.hora}</time><p>${paso.texto}</p>`;
+    log.append(li);
   }
 
-  // ── La historia, paso a paso ──
-  async function play() {
+  function prepare(i) {
+    const esc = ESCENARIOS[i];
+    actual = i;
+    tabs.forEach((t, n) => t.setAttribute('aria-pressed', String(n === i)));
+    nameEl.textContent = esc.nombre;
+    avatar.textContent = esc.iniciales;
+    booked.textContent = esc.cita;
+    presence.textContent = 'en línea';
+    chat.innerHTML = '';
+    log.innerHTML = '';
+    demo.classList.remove('is-finished');
+    setStatus('idle', 'esperando mensaje');
+  }
+
+  function showFinal(i) {
+    prepare(i);
+    ESCENARIOS[i].pasos.forEach((p) => (p.tipo === 'log' ? addLog(p) : addMsg(p)));
+    log.querySelectorAll('.is-new').forEach((li) => li.classList.remove('is-new'));
+    demo.classList.add('is-finished');
+    setStatus('done', 'cita agendada');
+  }
+
+  async function play(i) {
     const id = ++run;
-    reset();
-    await wait(700); if (cancelled(id)) return;
+    prepare(i);
+    await wait(800); if (cancelled(id)) return;
+    setStatus('running', 'atendiendo');
 
-    // 1. Llega el lead
-    setStatus('running', 'ejecutando');
-    startClock(4300);
-    nodeIn.classList.add('is-active');
-    for (const dd of fields) { await type(dd, id); if (cancelled(id)) return; }
-    nodeIn.classList.replace('is-active', 'is-done');
-    await flow(0, 550); if (cancelled(id)) return;
-
-    // 2. n8n procesa
-    hub.classList.add('is-active');
-    for (const li of tasks) {
-      li.classList.add('is-running');
-      await wait(480); if (cancelled(id)) return;
-      li.classList.replace('is-running', 'is-done');
+    for (const paso of ESCENARIOS[i].pasos) {
+      if (paso.tipo === 'user') {
+        await wait(1100); if (cancelled(id)) return;
+        addMsg(paso);
+      } else if (paso.tipo === 'bot') {
+        presence.textContent = 'escribiendo…';
+        const typing = document.createElement('div');
+        typing.className = 'msg msg--bot msg--typing';
+        typing.innerHTML = '<i></i><i></i><i></i>';
+        chat.append(typing); scrollChat();
+        await wait(1300); if (cancelled(id)) return;
+        typing.remove();
+        presence.textContent = 'en línea';
+        addMsg(paso);
+      } else {
+        await wait(550); if (cancelled(id)) return;
+        addLog(paso);
+      }
     }
-    hub.classList.replace('is-active', 'is-done');
 
-    // 3. Sale a los tres destinos al mismo tiempo
-    await Promise.all(outs.map((_, i) => flow(i + 1, 600))); if (cancelled(id)) return;
-    for (const o of outs) {
-      o.classList.add('is-active');
-      await wait(140); if (cancelled(id)) return;
-    }
-    await wait(250);
-    outs.forEach((o) => o.classList.replace('is-active', 'is-done'));
-    stopClock();
-    setStatus('done', 'completado');
+    await wait(500); if (cancelled(id)) return;
+    demo.classList.add('is-finished');
+    setStatus('done', 'cita agendada');
 
-    // Pausa para leer el resultado y se repite
-    await wait(4200); if (cancelled(id)) return;
-    if (visible) play();
+    // Pausa para leer el resultado y pasa a la siguiente especialidad
+    await wait(6000); if (cancelled(id) || !visible) return;
+    play(manual ? i : (i + 1) % ESCENARIOS.length);
   }
+
+  // ── Controles ──
+  tabs.forEach((tab, n) => tab.addEventListener('click', () => {
+    manual = true;
+    reduceMotion ? showFinal(n) : play(n);
+  }));
+  replay.addEventListener('click', () => (reduceMotion ? showFinal(actual) : play(actual)));
+
+  if (reduceMotion) { showFinal(0); return; }
 
   // ── Solo se anima mientras está en pantalla ──
-  let visible = false;
-  new ResizeObserver(() => drawWires()).observe(body);
-
-  if (reduceMotion) { showFinal(); return; }
-
+  prepare(0);
   new IntersectionObserver(([entry]) => {
     const was = visible;
     visible = entry.isIntersecting && !document.hidden;
-    if (visible && !was) play();
-    if (!visible && was) run++; // detiene la secuencia en curso
-  }, { threshold: 0.35 }).observe(demo);
+    if (visible && !was) play(actual);
+    if (!visible && was) run++;
+  }, { threshold: 0.3 }).observe(demo);
 
   document.addEventListener('visibilitychange', () => {
     if (document.hidden) { visible = false; run++; }
-    else if (demo.getBoundingClientRect().top < innerHeight) { visible = true; play(); }
+    else if (demo.getBoundingClientRect().top < innerHeight) { visible = true; play(actual); }
   });
-
-  reset();
 })();

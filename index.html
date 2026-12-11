@@ -81,59 +81,63 @@
           </div>
         </div>
 
-        <!-- Demostración animada: un lead real recorre el flujo de punta a punta -->
-        <figure class="demo" aria-label="Ejemplo animado de una automatización: una persona llena el formulario web, n8n valida los datos y asigna un asesor, y en segundos la persona recibe un WhatsApp, queda registrada en el CRM y se agrega una fila al reporte.">
-          <div class="demo__bar" aria-hidden="true">
-            <span class="demo__dots"><i></i><i></i><i></i></span>
-            <span class="demo__title">automatización · lead nuevo</span>
-            <span class="demo__status" data-status>esperando lead</span>
+        <!-- Demostración: un asistente con IA atiende por WhatsApp a un paciente fuera de horario -->
+        <figure class="demo" aria-labelledby="demo-desc">
+          <p id="demo-desc" class="sr-only">
+            Ejemplo animado: a las 9:47 de la noche, con el consultorio cerrado, una persona escribe por WhatsApp.
+            Un asistente con inteligencia artificial le responde en 6 segundos, revisa la agenda y le asigna una cita,
+            mientras el sistema guarda el contacto en el CRM y avisa a la asesora. Antes, la respuesta tardaba en promedio hasta 5 horas.
+          </p>
+
+          <div class="demo__bar">
+            <div class="demo__tabs" role="group" aria-label="Elige una especialidad para ver el ejemplo">
+              <button type="button" class="demo__tab" data-scn="0" aria-pressed="true">Odontología</button>
+              <button type="button" class="demo__tab" data-scn="1" aria-pressed="false">Dermatología</button>
+              <button type="button" class="demo__tab" data-scn="2" aria-pressed="false">Fisioterapia</button>
+            </div>
+            <span class="demo__status" data-status aria-hidden="true">esperando mensaje</span>
           </div>
 
           <div class="demo__body" aria-hidden="true">
-            <svg class="demo__wires" data-wires></svg>
-
-            <div class="demo__step demo__in" data-node="in">
-              <p class="demo__tag"><b>1</b> Llega un lead <span>Formulario web</span></p>
-              <dl class="demo__fields">
-                <div><dt>Nombre</dt><dd data-type="María Pérez"></dd></div>
-                <div><dt>Empresa</dt><dd data-type="Café Andino"></dd></div>
-                <div><dt>Quiere</dt><dd data-type="Una página web"></dd></div>
-              </dl>
-              <span class="demo__check"></span>
+            <div class="phone">
+              <div class="phone__head">
+                <span class="phone__avatar" data-avatar>CS</span>
+                <div>
+                  <p class="phone__name" data-name>Clínica Sonríe</p>
+                  <p class="phone__state" data-presence>en línea</p>
+                </div>
+                <span class="phone__clock">9:47 p. m.</span>
+              </div>
+              <div class="phone__chat" data-chat></div>
             </div>
 
-            <div class="demo__step demo__hub" data-node="hub">
-              <p class="demo__tag"><b>2</b> n8n lo procesa <span>webhook</span></p>
-              <ol class="demo__tasks">
-                <li data-task>Valida y limpia los datos</li>
-                <li data-task>Asigna asesora: Laura</li>
-                <li data-task>Reparte el lead</li>
-              </ol>
-              <span class="demo__check"></span>
+            <div class="log">
+              <p class="log__title">Lo que pasa por detrás</p>
+              <ol class="log__list" data-log></ol>
             </div>
+          </div>
 
-            <div class="demo__outs">
-              <div class="demo__step demo__out" data-node="out">
-                <p class="demo__tag">WhatsApp</p>
-                <p class="demo__res"><span class="demo__bubble">Hola María 👋 soy Laura…</span></p>
-                <span class="demo__check"></span>
-              </div>
-              <div class="demo__step demo__out" data-node="out">
-                <p class="demo__tag">CRM</p>
-                <p class="demo__res">Lead creado<br><small>etapa: nuevo</small></p>
-                <span class="demo__check"></span>
-              </div>
-              <div class="demo__step demo__out" data-node="out">
-                <p class="demo__tag">Google Sheets</p>
-                <p class="demo__res">+1 fila<br><small>reporte del día</small></p>
-                <span class="demo__check"></span>
-              </div>
+          <div class="demo__result" aria-hidden="true">
+            <div class="demo__metric">
+              <span>Primera respuesta</span>
+              <b>6 seg</b>
+              <small>antes: hasta 5 horas</small>
+            </div>
+            <div class="demo__metric">
+              <span>Cita agendada a las</span>
+              <b>9:47 p. m.</b>
+              <small>con el consultorio cerrado, para el <span data-booked>sábado a las 10:00 a. m.</span></small>
+            </div>
+            <div class="demo__metric">
+              <span>Trabajo manual</span>
+              <b>0 min</b>
+              <small>la asesora recibe el caso listo</small>
             </div>
           </div>
 
           <figcaption class="demo__foot">
-            <span><b data-timer>0,0 s</b> de punta a punta</span>
-            <span><b>0</b> pasos manuales</span>
+            <span>Conversación de ejemplo. La mejora de 5 horas a respuesta inmediata viene de una implementación real.</span>
+            <button type="button" class="demo__replay" data-replay>↻ Ver de nuevo</button>
           </figcaption>
         </figure>
       </div>
@@ -202,7 +206,7 @@
                 <li>Diseñé todo el flujo de chats y respuestas</li>
                 <li>Corregí vacíos en las respuestas del bot de IA.</li>
                 <li>Cierre de chats con motivo obligatorio para medir qué pasa con cada lead.</li>
-                <li>Seguimientos programados a los leads que no responden.</li>                
+                <li>Seguimientos programados a los leads que no responden.</li>
               </ul>
               <ul class="tags"><li>Whaticket</li><li>WhatsApp</li><li>Bot con IA</li><li>Procesos comerciales</li></ul>
             </div>
@@ -236,8 +240,8 @@
         <aside class="building">
           <p class="label">En construcción</p>
           <ul>
-            <li><strong>Automatizaciones con n8n: </strong> flujos documentados de captación de leads (Meta Ads → hoja de cálculo → aviso por WhatsApp) y de cliente incógnito por WhatsApp..</li>            
-            <li><strong>CRM </strong> Usando Laravel y React donde todo queda registrado y medido </li>
+            <li><strong>Automatizaciones con n8n:</strong> flujos documentados de captación de leads (Meta Ads → hoja de cálculo → aviso por WhatsApp) y de cliente incógnito por WhatsApp.</li>
+            <li><strong>CRM:</strong> usando Laravel y React donde todo queda registrado y medido.</li>
           </ul>
         </aside>
       </div>
